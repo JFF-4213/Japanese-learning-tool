@@ -13,6 +13,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minna no Nihongo Interactive Learning Tool (Ch 1-8)</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Interactive Japanese learning tool for Minna no Nihongo Chapters 1-8">
+    <meta name="theme-color" content="#667eea">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Japanese Learning">
+
     <style>
         * {
             margin: 0;
@@ -563,6 +572,258 @@
             0%, 100% { transform: scaleY(1); }
             50% { transform: scaleY(0.5); }
         }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body.dark-mode .container {
+            background: rgba(30, 30, 46, 0.95);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode h1,
+        body.dark-mode h2,
+        body.dark-mode h3 {
+            color: #9d84e8;
+        }
+
+        body.dark-mode .section {
+            background: #252538;
+        }
+
+        body.dark-mode .vocab-card,
+        body.dark-mode .grammar-box,
+        body.dark-mode .exercise,
+        body.dark-mode .flashcard {
+            background: #2a2a3e;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .vocab-card:hover,
+        body.dark-mode .grammar-box:hover,
+        body.dark-mode .exercise:hover {
+            background: #33334d;
+        }
+
+        body.dark-mode .example,
+        body.dark-mode .option {
+            background: #1e1e2f;
+            color: #d0d0d0;
+        }
+
+        body.dark-mode .example:hover,
+        body.dark-mode .option:hover {
+            background: #2a2a3e;
+        }
+
+        body.dark-mode .japanese,
+        body.dark-mode .pattern {
+            color: #b8a4e8;
+        }
+
+        /* XP Bar Styles */
+        .xp-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .xp-bar-wrapper {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px auto;
+            max-width: 400px;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .xp-bar {
+            background: linear-gradient(90deg, #ffd700 0%, #ffed4e 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xp-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.3) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0.3) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 30px 30px;
+            animation: progressStripes 1s linear infinite;
+        }
+
+        body.dark-mode .xp-bar-wrapper {
+            background: #3a3a4e;
+        }
+
+        /* Badge & Tag Styles */
+        .word-type-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .badge-verb { background: #4caf50; color: white; }
+        .badge-noun { background: #2196f3; color: white; }
+        .badge-adj { background: #ff9800; color: white; }
+        .badge-pronoun { background: #9c27b0; color: white; }
+        .badge-location { background: #00bcd4; color: white; }
+        .badge-time { background: #e91e63; color: white; }
+
+        .jlpt-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            background: #667eea;
+            color: white;
+            margin-left: 5px;
+        }
+
+        /* Pitch Accent Visualization */
+        .pitch-accent {
+            font-size: 12px;
+            color: #ff6b6b;
+            font-family: monospace;
+            margin-top: 3px;
+        }
+
+        /* Analytics Dashboard */
+        .analytics-dashboard {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .analytics-dashboard {
+            background: #2a2a3e;
+        }
+
+        .stat-card {
+            display: inline-block;
+            background: #f5f7fa;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        body.dark-mode .stat-card {
+            background: #1e1e2f;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        body.dark-mode .stat-label {
+            color: #aaa;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .control-btn {
+            padding: 8px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        /* Kanji with Furigana */
+        .kanji-with-furigana {
+            display: inline-block;
+            position: relative;
+        }
+
+        .furigana {
+            font-size: 10px;
+            position: absolute;
+            top: -12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #666;
+        }
+
+        body.dark-mode .furigana {
+            color: #aaa;
+        }
+
+        /* Example Sentence Box */
+        .example-sentence {
+            background: #f0f4f8;
+            padding: 10px;
+            border-left: 3px solid #667eea;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        body.dark-mode .example-sentence {
+            background: #1e1e2f;
+        }
+
+        .example-translation {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        body.dark-mode .example-translation {
+            color: #999;
+        }
     </style>
 </head>
 <body>
@@ -587,14 +848,50 @@
             <button class="tab" onclick="showChapter(8)">Chapter 8</button>
         </div>
         
-        <!-- Study Mode Toggle -->
-        <div style="text-align: center; margin: 20px 0;">
-            <label style="font-size: 18px; margin-right: 10px;">Study Mode:</label>
-            <button class="btn" id="studyModeBtn" onclick="toggleStudyMode()">Hide Romaji</button>
-            <button class="btn" onclick="toggleSound()" id="soundBtn">🔊 Sound Effects: ON</button>
-            <div style="margin-top: 10px; font-size: 14px; color: #666;">
-                💡 Tip: Click vocabulary cards to hear pronunciation (if supported by your browser)
+        <!-- XP Progress Bar -->
+        <div class="xp-container">
+            <div id="xpDisplay" style="font-size: 18px; font-weight: bold; color: #667eea; margin-bottom: 10px;">
+                Level 1 | XP: 0/100
             </div>
+            <div class="xp-bar-wrapper">
+                <div id="xpBar" class="xp-bar"></div>
+            </div>
+            <div id="masteredDisplay" style="font-size: 14px; color: #666; margin-top: 5px;">
+                Mastered Words: 0
+            </div>
+        </div>
+
+        <!-- Study Mode Controls -->
+        <div class="control-panel">
+            <button class="btn" id="studyModeBtn" onclick="toggleStudyMode()">Hide Romaji</button>
+            <button class="btn" id="furiganaBtn" onclick="toggleFurigana()">Hide Furigana</button>
+            <button class="btn" onclick="toggleSound()" id="soundBtn">🔊 Sound Effects: ON</button>
+            <button class="btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+            <button class="btn" onclick="changePlaybackSpeed(-0.1)">🔽 Slower</button>
+            <span id="speedDisplay" style="font-size: 14px; font-weight: bold;">0.8x</span>
+            <button class="btn" onclick="changePlaybackSpeed(0.1)">🔼 Faster</button>
+        </div>
+
+        <!-- Analytics & Export -->
+        <div style="text-align: center; margin: 15px 0;">
+            <button class="btn" onclick="showAnalyticsDashboard()">📊 View Analytics</button>
+            <button class="btn" onclick="exportProgress()">💾 Export Progress</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)">
+            <button class="btn" onclick="document.getElementById('importFile').click()">📥 Import Progress</button>
+            <button class="btn" onclick="showDailyChallenge()">🎯 Daily Challenge</button>
+        </div>
+
+        <!-- Progress Display -->
+        <div style="text-align: center; margin: 10px 0;">
+            <div id="score" class="score">Score: 0/0</div>
+            <div id="streak" class="streak">🔥 Streak: 0</div>
+            <div class="progress" id="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 10px; font-size: 14px; color: #666;">
+            💡 Tip: Click vocabulary cards to hear pronunciation | Press Ctrl+D for dark mode | Keys 1-8 for chapters
         </div>
         
         <!-- Chapter 1 Content -->
@@ -605,14 +902,30 @@
                 <h3>📚 Vocabulary</h3>
                 <div class="vocab-grid">
                     <div class="vocab-card" onclick="flipVocab(this)">
-                        <div class="japanese">わたし</div>
+                        <div class="japanese">私
+                            <span class="word-type-badge badge-pronoun">pronoun</span>
+                            <span class="jlpt-badge">N5</span>
+                        </div>
                         <div class="romaji">watashi</div>
                         <div class="english">I, me</div>
+                        <div class="pitch-accent">Pitch: LHL</div>
+                        <div class="example-sentence">
+                            私は学生です。
+                            <div class="example-translation">I am a student.</div>
+                        </div>
                     </div>
                     <div class="vocab-card" onclick="flipVocab(this)">
-                        <div class="japanese">あなた</div>
+                        <div class="japanese">貴方
+                            <span class="word-type-badge badge-pronoun">pronoun</span>
+                            <span class="jlpt-badge">N5</span>
+                        </div>
                         <div class="romaji">anata</div>
                         <div class="english">you</div>
+                        <div class="pitch-accent">Pitch: LHL</div>
+                        <div class="example-sentence">
+                            あなたは先生ですか。
+                            <div class="example-translation">Are you a teacher?</div>
+                        </div>
                     </div>
                     <div class="vocab-card" onclick="flipVocab(this)">
                         <div class="japanese">あのひと</div>
@@ -2069,8 +2382,52 @@
         <div class="sound-bar"></div>
         <div class="sound-bar"></div>
     </div>
-    
+
+    <!-- Analytics Dashboard Modal -->
+    <div id="analyticsDashboard" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.7); z-index:2000; overflow-y:auto;">
+        <div style="max-width:900px; margin:50px auto; background:white; padding:30px; border-radius:20px; position:relative;">
+            <button onclick="document.getElementById('analyticsDashboard').style.display='none'" style="position:absolute; top:15px; right:15px; background:#ff6b6b; color:white; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-size:18px;">×</button>
+            <h2 style="text-align:center; color:#667eea;">📊 Study Analytics Dashboard</h2>
+
+            <div style="text-align:center; margin:20px 0;">
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotalStudyTime">0</div>
+                    <div class="stat-label">Total Study Time (min)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotalQuestions">0</div>
+                    <div class="stat-label">Questions Answered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statAccuracy">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statStudyStreak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+            </div>
+
+            <h3 style="color:#667eea; margin-top:30px;">Weak Areas</h3>
+            <div id="weakAreasDisplay" style="margin:15px 0;"></div>
+
+            <h3 style="color:#667eea; margin-top:30px;">Last 7 Days Study Time</h3>
+            <div id="studyChart" style="margin:15px 0;"></div>
+        </div>
+    </div>
+
+    <!-- Daily Challenge Modal -->
+    <div id="dailyChallengeModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.7); z-index:2000; overflow-y:auto;">
+        <div style="max-width:700px; margin:50px auto; background:white; padding:30px; border-radius:20px; position:relative;">
+            <button onclick="document.getElementById('dailyChallengeModal').style.display='none'" style="position:absolute; top:15px; right:15px; background:#ff6b6b; color:white; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; font-size:18px;">×</button>
+            <h2 style="text-align:center; color:#667eea;">🎯 Daily Challenge</h2>
+            <p style="text-align:center; color:#666;">Practice 10 words selected for today!</p>
+            <div id="dailyChallengeContent" style="margin-top:20px;"></div>
+        </div>
+    </div>
+
     <script>
+        // Core State Variables
         let currentChapter = 1;
         let score = 0;
         let totalQuestions = 0;
@@ -2078,80 +2435,100 @@
         let compQuizScore = 0;
         let compQuizTotal = 0;
         let showRomaji = true;
+        let showFurigana = true;
         let streak = 0;
         let soundEnabled = true;
-        let soundVolume = 0.3; // Default volume
+        let soundVolume = 0.3;
+        let darkMode = false;
+        let playbackSpeed = 0.8;
+
+        // Progress Tracking
+        let userLevel = 1;
+        let userXP = 0;
+        let masteredWords = new Set();
+        let answeredQuestions = new Set();
+        let studyTimeToday = 0;
+        let studyStartTime = Date.now();
+        let lastStudyDate = new Date().toDateString();
+        let studyStreak = 0;
+
+        // SRS (Spaced Repetition System) Data
+        let srsData = {}; // {word: {nextReview: timestamp, interval: days, easeFactor: 2.5, reviews: count}}
+
+        // Analytics
+        let dailyStats = {}; // {date: {time: minutes, questions: count, correct: count}}
+        let weakAreas = {}; // {chapter: errorCount}
         
         const flashcards = {
             1: [
-                {jp: 'わたし', romaji: 'watashi', en: 'I, me'},
-                {jp: 'あなた', romaji: 'anata', en: 'you'},
-                {jp: 'せんせい', romaji: 'sensei', en: 'teacher'},
-                {jp: 'がくせい', romaji: 'gakusei', en: 'student'},
-                {jp: 'にほんじん', romaji: 'nihonjin', en: 'Japanese person'},
-                {jp: 'アメリカじん', romaji: 'amerikajin', en: 'American person'},
-                {jp: 'かいしゃいん', romaji: 'kaishain', en: 'company employee'},
-                {jp: 'いしゃ', romaji: 'isha', en: 'doctor'}
+                {jp: 'わたし', kanji: '私', romaji: 'watashi', en: 'I, me', type: 'pronoun', jlpt: 'N5', example: '私は学生です。', exampleEn: 'I am a student.', pitch: 'LHL'},
+                {jp: 'あなた', kanji: '貴方', romaji: 'anata', en: 'you', type: 'pronoun', jlpt: 'N5', example: 'あなたは先生ですか。', exampleEn: 'Are you a teacher?', pitch: 'LHL'},
+                {jp: 'せんせい', kanji: '先生', romaji: 'sensei', en: 'teacher', type: 'noun', jlpt: 'N5', example: '先生はアメリカ人です。', exampleEn: 'The teacher is American.', pitch: 'LHHH'},
+                {jp: 'がくせい', kanji: '学生', romaji: 'gakusei', en: 'student', type: 'noun', jlpt: 'N5', example: '私は大学の学生です。', exampleEn: 'I am a university student.', pitch: 'LHHL'},
+                {jp: 'にほんじん', kanji: '日本人', romaji: 'nihonjin', en: 'Japanese person', type: 'noun', jlpt: 'N5', example: '田中さんは日本人です。', exampleEn: 'Tanaka-san is Japanese.', pitch: 'LHHHL'},
+                {jp: 'アメリカじん', kanji: 'アメリカ人', romaji: 'amerikajin', en: 'American person', type: 'noun', jlpt: 'N5', example: 'ミラーさんはアメリカ人です。', exampleEn: 'Mr. Miller is American.', pitch: 'LHLHHL'},
+                {jp: 'かいしゃいん', kanji: '会社員', romaji: 'kaishain', en: 'company employee', type: 'noun', jlpt: 'N5', example: '父は会社員です。', exampleEn: 'My father is a company employee.', pitch: 'LHHHL'},
+                {jp: 'いしゃ', kanji: '医者', romaji: 'isha', en: 'doctor', type: 'noun', jlpt: 'N5', example: '山田さんは医者です。', exampleEn: 'Yamada-san is a doctor.', pitch: 'LHL'}
             ],
             2: [
-                {jp: 'これ', romaji: 'kore', en: 'this'},
-                {jp: 'それ', romaji: 'sore', en: 'that'},
-                {jp: 'あれ', romaji: 'are', en: 'that over there'},
-                {jp: 'ほん', romaji: 'hon', en: 'book'},
-                {jp: 'かばん', romaji: 'kaban', en: 'bag'},
-                {jp: 'じしょ', romaji: 'jisho', en: 'dictionary'},
-                {jp: 'えんぴつ', romaji: 'enpitsu', en: 'pencil'},
-                {jp: 'とけい', romaji: 'tokei', en: 'watch, clock'}
+                {jp: 'これ', kanji: 'これ', romaji: 'kore', en: 'this', type: 'pronoun', jlpt: 'N5', example: 'これは本です。', exampleEn: 'This is a book.', pitch: 'HL'},
+                {jp: 'それ', kanji: 'それ', romaji: 'sore', en: 'that', type: 'pronoun', jlpt: 'N5', example: 'それはペンですか。', exampleEn: 'Is that a pen?', pitch: 'HL'},
+                {jp: 'あれ', kanji: 'あれ', romaji: 'are', en: 'that over there', type: 'pronoun', jlpt: 'N5', example: 'あれは何ですか。', exampleEn: 'What is that over there?', pitch: 'HL'},
+                {jp: 'ほん', kanji: '本', romaji: 'hon', en: 'book', type: 'noun', jlpt: 'N5', example: 'これは日本語の本です。', exampleEn: 'This is a Japanese book.', pitch: 'LH'},
+                {jp: 'かばん', kanji: '鞄', romaji: 'kaban', en: 'bag', type: 'noun', jlpt: 'N5', example: 'これは私の鞄です。', exampleEn: 'This is my bag.', pitch: 'LHL'},
+                {jp: 'じしょ', kanji: '辞書', romaji: 'jisho', en: 'dictionary', type: 'noun', jlpt: 'N5', example: 'それは英語の辞書です。', exampleEn: 'That is an English dictionary.', pitch: 'LHL'},
+                {jp: 'えんぴつ', kanji: '鉛筆', romaji: 'enpitsu', en: 'pencil', type: 'noun', jlpt: 'N5', example: 'これは鉛筆です。', exampleEn: 'This is a pencil.', pitch: 'LHHL'},
+                {jp: 'とけい', kanji: '時計', romaji: 'tokei', en: 'watch, clock', type: 'noun', jlpt: 'N5', example: 'あれは時計です。', exampleEn: 'That is a clock.', pitch: 'LHL'}
             ],
             3: [
-                {jp: 'ここ', romaji: 'koko', en: 'here'},
-                {jp: 'そこ', romaji: 'soko', en: 'there'},
-                {jp: 'あそこ', romaji: 'asoko', en: 'over there'},
-                {jp: 'どこ', romaji: 'doko', en: 'where'},
-                {jp: 'きょうしつ', romaji: 'kyoushitsu', en: 'classroom'},
-                {jp: 'としょかん', romaji: 'toshokan', en: 'library'},
-                {jp: 'しょくどう', romaji: 'shokudou', en: 'cafeteria'}
+                {jp: 'ここ', kanji: 'ここ', romaji: 'koko', en: 'here', type: 'location', jlpt: 'N5', example: 'ここは教室です。', exampleEn: 'This is the classroom.', pitch: 'HL'},
+                {jp: 'そこ', kanji: 'そこ', romaji: 'soko', en: 'there', type: 'location', jlpt: 'N5', example: 'そこは図書館です。', exampleEn: 'That is the library.', pitch: 'HL'},
+                {jp: 'あそこ', kanji: 'あそこ', romaji: 'asoko', en: 'over there', type: 'location', jlpt: 'N5', example: 'あそこは食堂です。', exampleEn: 'Over there is the cafeteria.', pitch: 'LHL'},
+                {jp: 'どこ', kanji: 'どこ', romaji: 'doko', en: 'where', type: 'question', jlpt: 'N5', example: 'トイレはどこですか。', exampleEn: 'Where is the toilet?', pitch: 'HL'},
+                {jp: 'きょうしつ', kanji: '教室', romaji: 'kyoushitsu', en: 'classroom', type: 'noun', jlpt: 'N5', example: '教室はあそこです。', exampleEn: 'The classroom is over there.', pitch: 'LHHHH'},
+                {jp: 'としょかん', kanji: '図書館', romaji: 'toshokan', en: 'library', type: 'noun', jlpt: 'N5', example: '図書館は二階です。', exampleEn: 'The library is on the second floor.', pitch: 'LHHHL'},
+                {jp: 'しょくどう', kanji: '食堂', romaji: 'shokudou', en: 'cafeteria', type: 'noun', jlpt: 'N5', example: '食堂はどこですか。', exampleEn: 'Where is the cafeteria?', pitch: 'LHHH'}
             ],
             4: [
-                {jp: 'いま', romaji: 'ima', en: 'now'},
-                {jp: 'きょう', romaji: 'kyou', en: 'today'},
-                {jp: 'あした', romaji: 'ashita', en: 'tomorrow'},
-                {jp: 'きのう', romaji: 'kinou', en: 'yesterday'},
-                {jp: 'あさ', romaji: 'asa', en: 'morning'},
-                {jp: 'ばん', romaji: 'ban', en: 'evening'},
-                {jp: 'まいにち', romaji: 'mainichi', en: 'every day'}
+                {jp: 'いま', kanji: '今', romaji: 'ima', en: 'now', type: 'time', jlpt: 'N5', example: '今、三時です。', exampleEn: 'It is 3 o\'clock now.', pitch: 'LH'},
+                {jp: 'きょう', kanji: '今日', romaji: 'kyou', en: 'today', type: 'time', jlpt: 'N5', example: '今日は月曜日です。', exampleEn: 'Today is Monday.', pitch: 'LH'},
+                {jp: 'あした', kanji: '明日', romaji: 'ashita', en: 'tomorrow', type: 'time', jlpt: 'N5', example: '明日は休みです。', exampleEn: 'Tomorrow is a day off.', pitch: 'LHL'},
+                {jp: 'きのう', kanji: '昨日', romaji: 'kinou', en: 'yesterday', type: 'time', jlpt: 'N5', example: '昨日は忙しかったです。', exampleEn: 'Yesterday was busy.', pitch: 'LHL'},
+                {jp: 'あさ', kanji: '朝', romaji: 'asa', en: 'morning', type: 'time', jlpt: 'N5', example: '朝ごはんを食べます。', exampleEn: 'I eat breakfast.', pitch: 'LH'},
+                {jp: 'ばん', kanji: '晩', romaji: 'ban', en: 'evening', type: 'time', jlpt: 'N5', example: '晩ごはんは何ですか。', exampleEn: 'What is for dinner?', pitch: 'LH'},
+                {jp: 'まいにち', kanji: '毎日', romaji: 'mainichi', en: 'every day', type: 'time', jlpt: 'N5', example: '毎日勉強します。', exampleEn: 'I study every day.', pitch: 'LHHL'}
             ],
             5: [
-                {jp: 'いきます', romaji: 'ikimasu', en: 'to go'},
-                {jp: 'きます', romaji: 'kimasu', en: 'to come'},
-                {jp: 'かえります', romaji: 'kaerimasu', en: 'to return'},
-                {jp: 'がっこう', romaji: 'gakkou', en: 'school'},
-                {jp: 'えき', romaji: 'eki', en: 'station'},
-                {jp: 'でんしゃ', romaji: 'densha', en: 'train'}
+                {jp: 'いきます', kanji: '行きます', romaji: 'ikimasu', en: 'to go', type: 'verb', jlpt: 'N5', example: '学校に行きます。', exampleEn: 'I go to school.', pitch: 'LHHL'},
+                {jp: 'きます', kanji: '来ます', romaji: 'kimasu', en: 'to come', type: 'verb', jlpt: 'N5', example: '友達が来ます。', exampleEn: 'My friend comes.', pitch: 'LHL'},
+                {jp: 'かえります', kanji: '帰ります', romaji: 'kaerimasu', en: 'to return', type: 'verb', jlpt: 'N5', example: '家に帰ります。', exampleEn: 'I return home.', pitch: 'LHHHL'},
+                {jp: 'がっこう', kanji: '学校', romaji: 'gakkou', en: 'school', type: 'noun', jlpt: 'N5', example: '学校は九時からです。', exampleEn: 'School is from 9 o\'clock.', pitch: 'LHHH'},
+                {jp: 'えき', kanji: '駅', romaji: 'eki', en: 'station', type: 'noun', jlpt: 'N5', example: '駅まで歩きます。', exampleEn: 'I walk to the station.', pitch: 'LH'},
+                {jp: 'でんしゃ', kanji: '電車', romaji: 'densha', en: 'train', type: 'noun', jlpt: 'N5', example: '電車で行きます。', exampleEn: 'I go by train.', pitch: 'LHL'}
             ],
             6: [
-                {jp: 'たべます', romaji: 'tabemasu', en: 'to eat'},
-                {jp: 'のみます', romaji: 'nomimasu', en: 'to drink'},
-                {jp: 'みます', romaji: 'mimasu', en: 'to see/watch'},
-                {jp: 'ききます', romaji: 'kikimasu', en: 'to listen'},
-                {jp: 'よみます', romaji: 'yomimasu', en: 'to read'},
-                {jp: 'します', romaji: 'shimasu', en: 'to do'}
+                {jp: 'たべます', kanji: '食べます', romaji: 'tabemasu', en: 'to eat', type: 'verb', jlpt: 'N5', example: 'パンを食べます。', exampleEn: 'I eat bread.', pitch: 'LHHL'},
+                {jp: 'のみます', kanji: '飲みます', romaji: 'nomimasu', en: 'to drink', type: 'verb', jlpt: 'N5', example: 'コーヒーを飲みます。', exampleEn: 'I drink coffee.', pitch: 'LHHL'},
+                {jp: 'みます', kanji: '見ます', romaji: 'mimasu', en: 'to see/watch', type: 'verb', jlpt: 'N5', example: 'テレビを見ます。', exampleEn: 'I watch TV.', pitch: 'LHL'},
+                {jp: 'ききます', kanji: '聞きます', romaji: 'kikimasu', en: 'to listen', type: 'verb', jlpt: 'N5', example: '音楽を聞きます。', exampleEn: 'I listen to music.', pitch: 'LHHL'},
+                {jp: 'よみます', kanji: '読みます', romaji: 'yomimasu', en: 'to read', type: 'verb', jlpt: 'N5', example: '本を読みます。', exampleEn: 'I read a book.', pitch: 'LHHL'},
+                {jp: 'します', kanji: 'します', romaji: 'shimasu', en: 'to do', type: 'verb', jlpt: 'N5', example: '宿題をします。', exampleEn: 'I do homework.', pitch: 'LHL'}
             ],
             7: [
-                {jp: 'あげます', romaji: 'agemasu', en: 'to give'},
-                {jp: 'もらいます', romaji: 'moraimasu', en: 'to receive'},
-                {jp: 'かします', romaji: 'kashimasu', en: 'to lend'},
-                {jp: 'かります', romaji: 'karimasu', en: 'to borrow'},
-                {jp: 'おしえます', romaji: 'oshiemasu', en: 'to teach'},
-                {jp: 'ならいます', romaji: 'naraimasu', en: 'to learn'}
+                {jp: 'あげます', kanji: 'あげます', romaji: 'agemasu', en: 'to give', type: 'verb', jlpt: 'N5', example: '友達にプレゼントをあげます。', exampleEn: 'I give a present to my friend.', pitch: 'LHHL'},
+                {jp: 'もらいます', kanji: 'もらいます', romaji: 'moraimasu', en: 'to receive', type: 'verb', jlpt: 'N5', example: '先生から本をもらいます。', exampleEn: 'I receive a book from my teacher.', pitch: 'LHHHL'},
+                {jp: 'かします', kanji: '貸します', romaji: 'kashimasu', en: 'to lend', type: 'verb', jlpt: 'N5', example: '辞書を貸します。', exampleEn: 'I lend a dictionary.', pitch: 'LHHL'},
+                {jp: 'かります', kanji: '借ります', romaji: 'karimasu', en: 'to borrow', type: 'verb', jlpt: 'N5', example: 'ペンを借ります。', exampleEn: 'I borrow a pen.', pitch: 'LHHL'},
+                {jp: 'おしえます', kanji: '教えます', romaji: 'oshiemasu', en: 'to teach', type: 'verb', jlpt: 'N5', example: '日本語を教えます。', exampleEn: 'I teach Japanese.', pitch: 'LHHHL'},
+                {jp: 'ならいます', kanji: '習います', romaji: 'naraimasu', en: 'to learn', type: 'verb', jlpt: 'N5', example: '英語を習います。', exampleEn: 'I learn English.', pitch: 'LHHHL'}
             ],
             8: [
-                {jp: 'おおきい', romaji: 'ookii', en: 'big'},
-                {jp: 'ちいさい', romaji: 'chiisai', en: 'small'},
-                {jp: 'あたらしい', romaji: 'atarashii', en: 'new'},
-                {jp: 'ふるい', romaji: 'furui', en: 'old'},
-                {jp: 'きれいな', romaji: 'kirei na', en: 'beautiful/clean'},
-                {jp: 'しずかな', romaji: 'shizuka na', en: 'quiet'}
+                {jp: 'おおきい', kanji: '大きい', romaji: 'ookii', en: 'big', type: 'i-adj', jlpt: 'N5', example: '大きい家です。', exampleEn: 'It is a big house.', pitch: 'LHHL'},
+                {jp: 'ちいさい', kanji: '小さい', romaji: 'chiisai', en: 'small', type: 'i-adj', jlpt: 'N5', example: '小さい犬です。', exampleEn: 'It is a small dog.', pitch: 'LHHL'},
+                {jp: 'あたらしい', kanji: '新しい', romaji: 'atarashii', en: 'new', type: 'i-adj', jlpt: 'N5', example: '新しい車です。', exampleEn: 'It is a new car.', pitch: 'LHHHL'},
+                {jp: 'ふるい', kanji: '古い', romaji: 'furui', en: 'old', type: 'i-adj', jlpt: 'N5', example: '古い本です。', exampleEn: 'It is an old book.', pitch: 'LHL'},
+                {jp: 'きれいな', kanji: 'きれいな', romaji: 'kirei na', en: 'beautiful/clean', type: 'na-adj', jlpt: 'N5', example: 'きれいな花です。', exampleEn: 'It is a beautiful flower.', pitch: 'LHHL'},
+                {jp: 'しずかな', kanji: '静かな', romaji: 'shizuka na', en: 'quiet', type: 'na-adj', jlpt: 'N5', example: '静かな部屋です。', exampleEn: 'It is a quiet room.', pitch: 'LHHL'}
             ]
         };
         
@@ -2176,19 +2553,29 @@
             if (element.classList.contains('correct') || element.classList.contains('incorrect')) {
                 return;
             }
-            
+
             // Disable all options in this exercise
             const options = element.parentElement.querySelectorAll('.option');
             options.forEach(opt => opt.style.pointerEvents = 'none');
-            
+
             totalQuestions++;
+
+            // Track analytics
+            updateDailyStats(isCorrect);
+            updateWeakAreas(currentChapter, isCorrect);
+
             if (isCorrect) {
                 element.classList.add('correct');
                 score++;
                 streak++;
+
+                // Add XP based on streak
+                const xpGain = 10 + (streak > 5 ? streak : 0);
+                addXP(xpGain);
+
                 updateStreak();
                 if (soundEnabled) playSuccessSound();
-                
+
                 // Check for achievements
                 checkAchievements();
             } else {
@@ -2199,16 +2586,17 @@
             }
             updateScore();
             updateProgress();
-            
+            saveProgress();
+
             // Check if it's comprehensive quiz
             if (element.closest('#comprehensiveQuiz')) {
                 compQuizTotal++;
                 if (isCorrect) compQuizScore++;
-                
+
                 // Check if all questions answered
                 const totalCompQuestions = document.querySelectorAll('#comprehensiveQuiz .exercise').length - 1; // -1 for final score div
                 const answeredQuestions = document.querySelectorAll('#comprehensiveQuiz .option.correct, #comprehensiveQuiz .option.incorrect').length / 4; // 4 options per question
-                
+
                 if (answeredQuestions >= totalCompQuestions) {
                     setTimeout(showFinalScore, 1000);
                 }
@@ -2504,27 +2892,36 @@
                 playClickSound(); // Fallback to click sound
                 return;
             }
-            
+
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.lang = 'ja-JP'; // Japanese language
-            utterance.rate = 0.8; // Slightly slower for learning
+            utterance.rate = playbackSpeed; // Use user-adjustable playback speed
             utterance.pitch = 1.0;
             utterance.volume = 0.8;
-            
+
             // Try to find a Japanese voice
             const voices = speechSynthesis.getVoices();
             const japaneseVoice = voices.find(voice => voice.lang.includes('ja'));
             if (japaneseVoice) {
                 utterance.voice = japaneseVoice;
             }
-            
+
             speechSynthesis.speak(utterance);
+        }
+
+        function updateMasteredCount() {
+            const count = masteredWords.size;
+            const display = document.getElementById('masteredDisplay');
+            if (display) {
+                display.textContent = `Mastered Words: ${count}`;
+            }
         }
         
         function toggleSound() {
             soundEnabled = !soundEnabled;
             document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 Sound Effects: ON' : '🔇 Sound Effects: OFF';
-            
+            saveProgress();
+
             // Play a confirmation sound if enabling
             if (soundEnabled) {
                 // Resume audio context if needed
@@ -2534,34 +2931,416 @@
                 playClickSound();
             }
         }
-        
+
+        // ========== LOCAL STORAGE & PERSISTENCE ==========
+        function saveProgress() {
+            const progressData = {
+                score,
+                totalQuestions,
+                streak,
+                studyStreak,
+                userLevel,
+                userXP,
+                masteredWords: Array.from(masteredWords),
+                answeredQuestions: Array.from(answeredQuestions),
+                srsData,
+                dailyStats,
+                weakAreas,
+                showRomaji,
+                showFurigana,
+                soundEnabled,
+                darkMode,
+                playbackSpeed,
+                lastStudyDate,
+                studyTimeToday
+            };
+            localStorage.setItem('japaneseToolProgress', JSON.stringify(progressData));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('japaneseToolProgress');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    score = data.score || 0;
+                    totalQuestions = data.totalQuestions || 0;
+                    streak = data.streak || 0;
+                    studyStreak = data.studyStreak || 0;
+                    userLevel = data.userLevel || 1;
+                    userXP = data.userXP || 0;
+                    masteredWords = new Set(data.masteredWords || []);
+                    answeredQuestions = new Set(data.answeredQuestions || []);
+                    srsData = data.srsData || {};
+                    dailyStats = data.dailyStats || {};
+                    weakAreas = data.weakAreas || {};
+                    showRomaji = data.showRomaji !== undefined ? data.showRomaji : true;
+                    showFurigana = data.showFurigana !== undefined ? data.showFurigana : true;
+                    soundEnabled = data.soundEnabled !== undefined ? data.soundEnabled : true;
+                    darkMode = data.darkMode || false;
+                    playbackSpeed = data.playbackSpeed || 0.8;
+                    lastStudyDate = data.lastStudyDate || new Date().toDateString();
+                    studyTimeToday = data.studyTimeToday || 0;
+
+                    // Check study streak
+                    const today = new Date().toDateString();
+                    if (lastStudyDate !== today) {
+                        const yesterday = new Date();
+                        yesterday.setDate(yesterday.getDate() - 1);
+                        if (lastStudyDate === yesterday.toDateString()) {
+                            studyStreak++;
+                        } else {
+                            studyStreak = 1;
+                        }
+                        studyTimeToday = 0;
+                        lastStudyDate = today;
+                    }
+                } catch (e) {
+                    console.error('Error loading progress:', e);
+                }
+            }
+        }
+
+        // ========== DARK MODE ==========
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark-mode');
+            saveProgress();
+        }
+
+        function applyDarkMode() {
+            if (darkMode) {
+                document.body.classList.add('dark-mode');
+            }
+        }
+
+        // ========== XP & LEVELING SYSTEM ==========
+        function addXP(amount) {
+            userXP += amount;
+            const xpNeeded = userLevel * 100;
+            if (userXP >= xpNeeded) {
+                userXP -= xpNeeded;
+                userLevel++;
+                showAchievement(`Level Up! Now Level ${userLevel}! 🎉`);
+            }
+            updateXPDisplay();
+            saveProgress();
+        }
+
+        function updateXPDisplay() {
+            const xpNeeded = userLevel * 100;
+            const percentage = (userXP / xpNeeded) * 100;
+            const display = document.getElementById('xpDisplay');
+            if (display) {
+                display.innerHTML = `Level ${userLevel} | XP: ${userXP}/${xpNeeded}`;
+            }
+            const xpBar = document.getElementById('xpBar');
+            if (xpBar) {
+                xpBar.style.width = percentage + '%';
+            }
+        }
+
+        // ========== SPACED REPETITION SYSTEM (SRS) ==========
+        function updateSRS(word, correct) {
+            if (!srsData[word]) {
+                srsData[word] = {
+                    nextReview: Date.now(),
+                    interval: 1,
+                    easeFactor: 2.5,
+                    reviews: 0
+                };
+            }
+
+            const card = srsData[word];
+            card.reviews++;
+
+            if (correct) {
+                card.interval = Math.round(card.interval * card.easeFactor);
+                card.easeFactor = Math.min(card.easeFactor + 0.1, 3.0);
+                if (card.interval >= 21) {
+                    masteredWords.add(word);
+                }
+            } else {
+                card.interval = Math.max(1, Math.floor(card.interval * 0.5));
+                card.easeFactor = Math.max(card.easeFactor - 0.2, 1.3);
+            }
+
+            card.nextReview = Date.now() + (card.interval * 24 * 60 * 60 * 1000);
+            saveProgress();
+        }
+
+        function getDueCards() {
+            const now = Date.now();
+            const due = [];
+            for (const word in srsData) {
+                if (srsData[word].nextReview <= now) {
+                    due.push(word);
+                }
+            }
+            return due;
+        }
+
+        // ========== STUDY TIME TRACKING ==========
+        function trackStudyTime() {
+            const elapsed = Math.floor((Date.now() - studyStartTime) / 1000 / 60); // minutes
+            studyTimeToday += elapsed;
+            studyStartTime = Date.now();
+
+            const today = new Date().toDateString();
+            if (!dailyStats[today]) {
+                dailyStats[today] = { time: 0, questions: 0, correct: 0 };
+            }
+            dailyStats[today].time = studyTimeToday;
+            saveProgress();
+        }
+
+        function updateDailyStats(correct) {
+            const today = new Date().toDateString();
+            if (!dailyStats[today]) {
+                dailyStats[today] = { time: 0, questions: 0, correct: 0 };
+            }
+            dailyStats[today].questions++;
+            if (correct) dailyStats[today].correct++;
+            saveProgress();
+        }
+
+        // Track study time every minute
+        setInterval(trackStudyTime, 60000);
+
+        // ========== ANALYTICS ==========
+        function updateWeakAreas(chapter, correct) {
+            if (!weakAreas[chapter]) {
+                weakAreas[chapter] = { errors: 0, total: 0 };
+            }
+            weakAreas[chapter].total++;
+            if (!correct) {
+                weakAreas[chapter].errors++;
+            }
+            saveProgress();
+        }
+
+        function getWeakestChapters() {
+            const chapters = [];
+            for (const ch in weakAreas) {
+                const data = weakAreas[ch];
+                const errorRate = data.total > 0 ? data.errors / data.total : 0;
+                chapters.push({ chapter: ch, errorRate, errors: data.errors, total: data.total });
+            }
+            return chapters.sort((a, b) => b.errorRate - a.errorRate);
+        }
+
+        // ========== PLAYBACK SPEED CONTROL ==========
+        function changePlaybackSpeed(delta) {
+            playbackSpeed = Math.max(0.5, Math.min(1.5, playbackSpeed + delta));
+            document.getElementById('speedDisplay').textContent = `${playbackSpeed.toFixed(1)}x`;
+            saveProgress();
+        }
+
+        // ========== FURIGANA TOGGLE ==========
+        function toggleFurigana() {
+            showFurigana = !showFurigana;
+            document.querySelectorAll('.kanji-display').forEach(el => {
+                el.style.display = showFurigana ? 'block' : 'none';
+            });
+            const btn = document.getElementById('furiganaBtn');
+            if (btn) btn.textContent = showFurigana ? 'Hide Furigana' : 'Show Furigana';
+            saveProgress();
+        }
+
+        // ========== EXPORT/IMPORT ==========
+        function exportProgress() {
+            const data = localStorage.getItem('japaneseToolProgress');
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'japanese-learning-progress.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importProgress(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        localStorage.setItem('japaneseToolProgress', e.target.result);
+                        loadProgress();
+                        location.reload();
+                    } catch (err) {
+                        alert('Error importing progress: ' + err.message);
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        // ========== DAILY CHALLENGE ==========
+        function generateDailyChallenge() {
+            const today = new Date().toDateString();
+            const seed = today.split('').reduce((a, b) => a + b.charCodeAt(0), 0);
+            const allWords = Object.values(flashcards).flat();
+            const challengeWords = [];
+            for (let i = 0; i < 10; i++) {
+                const idx = (seed + i * 17) % allWords.length;
+                challengeWords.push(allWords[idx]);
+            }
+            return challengeWords;
+        }
+
+        function showDailyChallenge() {
+            const words = generateDailyChallenge();
+            const container = document.getElementById('dailyChallengeContent');
+            container.innerHTML = '<div class="vocab-grid">';
+
+            words.forEach((word, index) => {
+                const typeClass = `badge-${word.type === 'i-adj' || word.type === 'na-adj' ? 'adj' : word.type}`;
+                container.innerHTML += `
+                    <div class="vocab-card" onclick="flipVocab(this)">
+                        <div class="japanese">${word.kanji || word.jp}
+                            <span class="word-type-badge ${typeClass}">${word.type}</span>
+                            <span class="jlpt-badge">${word.jlpt}</span>
+                        </div>
+                        <div class="romaji">${word.romaji}</div>
+                        <div class="english">${word.en}</div>
+                        ${word.pitch ? `<div class="pitch-accent">Pitch: ${word.pitch}</div>` : ''}
+                        ${word.example ? `<div class="example-sentence">${word.example}<br><span class="example-translation">${word.exampleEn}</span></div>` : ''}
+                    </div>
+                `;
+            });
+
+            container.innerHTML += '</div>';
+            document.getElementById('dailyChallengeModal').style.display = 'block';
+        }
+
+        // ========== ANALYTICS DASHBOARD ==========
+        function showAnalyticsDashboard() {
+            // Calculate total study time
+            let totalTime = studyTimeToday;
+            for (const date in dailyStats) {
+                if (date !== new Date().toDateString()) {
+                    totalTime += dailyStats[date].time || 0;
+                }
+            }
+
+            // Calculate accuracy
+            const accuracy = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+
+            // Update stats
+            document.getElementById('statTotalStudyTime').textContent = totalTime;
+            document.getElementById('statTotalQuestions').textContent = totalQuestions;
+            document.getElementById('statAccuracy').textContent = accuracy + '%';
+            document.getElementById('statStudyStreak').textContent = studyStreak;
+
+            // Display weak areas
+            const weakestChapters = getWeakestChapters();
+            const weakAreasHTML = weakestChapters.slice(0, 5).map(ch => {
+                const errorPct = Math.round(ch.errorRate * 100);
+                return `
+                    <div style="background:#f5f7fa; padding:12px; margin:8px 0; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-weight:bold;">Chapter ${ch.chapter}</span>
+                        <span style="color:#ff6b6b;">${ch.errors}/${ch.total} errors (${errorPct}%)</span>
+                    </div>
+                `;
+            }).join('') || '<p style="color:#666;">No data yet. Keep studying!</p>';
+            document.getElementById('weakAreasDisplay').innerHTML = weakAreasHTML;
+
+            // Simple text-based chart for last 7 days
+            const last7Days = [];
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toDateString();
+                const dayData = dailyStats[dateStr] || { time: 0 };
+                last7Days.push({
+                    day: date.toLocaleDateString('en-US', { weekday: 'short' }),
+                    time: dayData.time || 0
+                });
+            }
+
+            const maxTime = Math.max(...last7Days.map(d => d.time), 1);
+            const chartHTML = last7Days.map(day => {
+                const barWidth = (day.time / maxTime) * 100;
+                return `
+                    <div style="margin:10px 0;">
+                        <div style="display:flex; align-items:center;">
+                            <span style="min-width:40px; font-size:12px;">${day.day}</span>
+                            <div style="flex:1; background:#e0e0e0; height:25px; border-radius:5px; margin:0 10px; overflow:hidden;">
+                                <div style="background:linear-gradient(90deg, #667eea, #764ba2); width:${barWidth}%; height:100%;"></div>
+                            </div>
+                            <span style="min-width:50px; font-size:12px; text-align:right;">${day.time} min</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('studyChart').innerHTML = chartHTML;
+
+            document.getElementById('analyticsDashboard').style.display = 'block';
+        }
+
         // Initialize
         window.onload = function() {
+            // Load saved progress
+            loadProgress();
+
+            // Apply settings
+            applyDarkMode();
             updateScore();
             updateStreak();
-            
+            updateXPDisplay();
+
+            // Update UI for saved settings
+            if (document.getElementById('soundBtn')) {
+                document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 Sound Effects: ON' : '🔇 Sound Effects: OFF';
+            }
+            if (document.getElementById('studyModeBtn')) {
+                document.getElementById('studyModeBtn').textContent = showRomaji ? 'Hide Romaji' : 'Show Romaji';
+            }
+            if (!showRomaji) {
+                document.querySelectorAll('.romaji').forEach(el => el.style.display = 'none');
+            }
+
             // Add keyboard shortcuts
             document.addEventListener('keydown', (e) => {
                 if (e.key >= '1' && e.key <= '8') {
                     showChapter(parseInt(e.key));
                 }
+                if (e.key === 'd' && e.ctrlKey) {
+                    e.preventDefault();
+                    toggleDarkMode();
+                }
             });
-            
+
             // Add hover sounds to buttons
             document.querySelectorAll('.btn, .tab').forEach(button => {
                 button.addEventListener('mouseenter', () => {
                     playButtonHoverSound();
                 });
             });
-            
+
             // Initialize audio context on first user interaction
             document.addEventListener('click', function initAudio() {
                 if (audioContext.state === 'suspended') {
                     audioContext.resume();
                 }
-                // Remove this listener after first click
                 document.removeEventListener('click', initAudio);
             }, { once: true });
+
+            // Show mastered words count
+            updateMasteredCount();
+
+            // Register Service Worker for PWA
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then(registration => {
+                            console.log('SW registered:', registration);
+                        })
+                        .catch(error => {
+                            console.log('SW registration failed:', error);
+                        });
+                });
+            }
         };
     </script>
 </body>
